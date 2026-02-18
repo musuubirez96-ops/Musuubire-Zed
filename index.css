@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Megan School</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="margin:0; font-family:Arial,sans-serif;">
+
+<!-- Header -->
+<header style="display:flex; justify-content:space-between; align-items:center; padding:10px 20px; background:#0055ff; color:white;">
+    <img src="images/logo.png" alt="School Logo" style="height:50px;">
+    <h1>Megan School</h1>
+    <nav>
+        <button onclick="window.location.href='index.html'" class="nav-btn">Home</button>
+        <button onclick="window.location.href='about.html'" class="nav-btn">About Us</button>
+        <button onclick="window.location.href='contact.html'" class="nav-btn">Contact</button>
+    </nav>
+</header>
+
+<!-- Hero Banner -->
+<section style="position:relative;">
+    <img src="images/banner.png" alt="School Banner" style="width:100%; height:auto;">
+    <div style="position:absolute; top:40%; left:10%; color:white;">
+        <h2 style="font-size:2em;">Welcome to Megan School</h2>
+        <p>Quality education for young minds</p>
+        <button onclick="window.location.href='contact.html'" style="padding:10px 20px; font-size:16px; background:#ffdd00; border:none; border-radius:5px; cursor:pointer;">Enroll Now</button>
+    </div>
+</section>
+
+<!-- Features / Canva-style Cards -->
+<section style="padding:40px 20px; background:#f0f8ff; display:flex; flex-wrap:wrap; justify-content:center; gap:20px;">
+    <div class="card">
+        <img src="images/play.png" alt="Kids Playing">
+        <h3>Kids at Play</h3>
+        <p>Fun outdoor and indoor activities for holistic growth.</p>
+    </div>
+    <div class="card">
+        <img src="images/arts.png" alt="Arts & Culture">
+        <h3>Arts & Culture</h3>
+        <p>Music, dance, and arts programs to nurture creativity.</p>
+    </div>
+    <div class="card">
+        <img src="images/classroom.png" alt="Classrooms">
+        <h3>Well-furnished Classrooms</h3>
+        <p>Modern learning spaces with all facilities for students.</p>
+    </div>
+</section>
+
+<!-- Student Registration + Smart Search -->
+<section style="padding:40px 20px; background:#e0f7fa; text-align:center;">
+    <h2>Student Registration</h2>
+    <form id="registrationForm" style="max-width:500px; margin:20px auto; display:flex; flex-direction:column; gap:10px;">
+        <input type="text" placeholder="Student Name" id="name" required>
+        <input type="text" placeholder="Class" id="class" required>
+        <input type="text" placeholder="Parent Phone" id="phone" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <input type="text" id="searchBox" placeholder="Search student by name or class..." 
+           style="padding:10px; border-radius:5px; border:1px solid #ccc; width:100%; max-width:500px; margin:10px auto; display:block;">
+
+    <h3>Registered Students</h3>
+    <ul id="studentList" style="list-style:none; padding:0; max-width:500px; margin:0 auto;"></ul>
+</section>
+
+<!-- Chatbot -->
+<section style="padding:40px 20px; background:#fff8e1; text-align:center;">
+    <h2>Ask Our Virtual Assistant</h2>
+    <div style="max-width:500px; margin:20px auto; border:1px solid #ccc; border-radius:10px; padding:15px;">
+        <div id="chatWindow" style="height:200px; overflow-y:auto; border-bottom:1px solid #ccc; padding:5px;"></div>
+        <input type="text" id="chatInput" placeholder="Type your question..." 
+               style="width:100%; padding:10px; margin-top:10px; border-radius:5px; border:1px solid #ccc;">
+        <button id="sendBtn" style="margin-top:10px; padding:10px 15px; background:#0055ff; color:white; border:none; border-radius:5px;">Send</button>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section style="padding:40px 20px; text-align:center;">
+    <h2>Gallery</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px;">
+        <img src="images/gallery1.png" alt="Gallery 1" class="gallery-img">
+        <img src="images/gallery2.png" alt="Gallery 2" class="gallery-img">
+        <img src="images/gallery3.png" alt="Gallery 3" class="gallery-img">
+    </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#0055ff; color:white; padding:20px; text-align:center;">
+    <p>&copy; 2026 Megan School. All rights reserved.</p>
+</footer>
+
+<!-- JavaScript for Registration + Smart Search + Chatbot -->
+<script>
+const form = document.getElementById('registrationForm');
+const studentList = document.getElementById('studentList');
+const searchBox = document.getElementById('searchBox');
+let students = [];
+
+// Registration
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const cls = document.getElementById('class').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const student = {name, cls, phone};
+    students.push(student);
+    renderList(students);
+    form.reset();
+});
+
+// Render student list
+function renderList(list){
+    studentList.innerHTML = '';
+    if(list.length === 0){
+        const li = document.createElement('li');
+        li.textContent = 'No students found.';
+        li.style.padding = "8px";
+        li.style.fontStyle = "italic";
+        studentList.appendChild(li);
+        return;
+    }
+    list.forEach(student => {
+        const li = document.createElement('li');
+        li.textContent = `${student.name} | Class: ${student.cls} | Phone: ${student.phone}`;
+        li.style.padding = "8px"; 
+        li.style.borderBottom = "1px solid #ccc";
+        studentList.appendChild(li);
+    });
+}
+
+// Smart live search
+searchBox.addEventListener('input', function(){
+    const query = this.value.toLowerCase();
+    const filtered = students.filter(s => 
+        s.name.toLowerCase().includes(query) || 
+        s.cls.toLowerCase().includes(query)
+    );
+    renderList(filtered);
+});
+
+// Chatbot
+const chatWindow = document.getElementById('chatWindow');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+
+const botResponses = {
+    "school hours": "Our school runs from 8:00 AM to 3:00 PM, Monday to Friday.",
+    "enrollment": "You can register students through our online registration form on this page.",
+    "fees": "Our fees vary by class; please contact the school secretary for exact details.",
+    "meals": "We provide healthy meals daily for all students.",
+    "contact": "You can reach us via the Contact page or call us at +123 456 7890."
+};
+
+function appendMessage(sender, message){
+    const div = document.createElement('div');
+    div.textContent = `${sender}: ${message}`;
+    div.style.margin = "5px 0";
+    div.style.textAlign = sender === "You" ? "right" : "left";
+    chatWindow.appendChild(div);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+sendBtn.addEventListener('click', function(){
+    const question = chatInput.value.trim().toLowerCase();
+    if(question === "") return;
+    appendMessage("You", chatInput.value);
+
+    let answered = false;
+    for(const key in botResponses){
+        if(question.includes(key)){
+            appendMessage("Assistant", botResponses[key]);
+            answered = true;
+            break;
+        }
+    }
+
+    if(!answered){
+        appendMessage("Assistant", "Sorry, we don't have that information. Please contact the school.");
+    }
+
+    chatInput.value = "";
+});
+</script>
+
+</body>
+</htmlbody { margin:0; padding:0; font-family:Arial,sans-serif; }
+
+.nav-btn { 
+    padding:8px 15px; margin:0 5px; 
+    background:white; color:#0055ff; 
+    border:none; border-radius:5px; cursor:pointer; 
+}
+.nav-btn:hover { background:#ffdd00; color:#000; }
+
+.card {
+    background:white; 
+    width:250px; 
+    border-radius:10px; 
+    padding:15px; 
+    box-shadow:0 4px 8px rgba(0,0,0,0.2); 
+    text-align:center;
+}
+.card img { width:100%; border-radius:10px; margin-bottom:10px; }
+
+.gallery-img {
+    width:200px; 
+    height:150px; 
+    object-fit:cover; 
+    border-radius:10px; 
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+input, textarea, button {
+    padding:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button {
+    background:#0055ff; color:white; border:none; cursor:pointer;
+}
+button:hover { background:#ffdd00; color:#000; }
